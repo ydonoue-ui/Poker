@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>Poker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Poker</h1>
+
+  <p><a href="players.html">▶ プレイヤー管理ページへ</a></p>
+  <p><a href="personal.html">▶ 個人ページへ</a></p>
+
+  <label>名前で絞り込み：
+    <select id="filterName">
+      <option value="">全ての名前</option>
+    </select>
+  </label>
+
+  <label>日付で絞り込み：
+    <select id="filterDate">
+      <option value="">全ての日付</option>
+    </select>
+  </label>
+
+  <h2>入力一覧</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>日付</th>
+        <th>名前</th>
+        <th>リバイ合計</th>
+        <th>最終チップ</th>
+        <th>勝ち負け</th>
+        <th>削除</th>
+      </tr>
+    </thead>
+    <tbody id="data-body"></tbody>
+  </table>
+
+  <h2>全体合計</h2>
+  <div id="totals">
+    <p>リバイ合計: <span id="totalRebuy">0</span></p>
+    <p>最終チップ合計: <span id="totalFinalChips">0</span></p>
+    <p>勝ち負け合計: <span id="totalProfit">0</span></p>
+  </div>
+
+  <h2>全体折れ線グラフ</h2>
+  <canvas id="lineChart" height="100"></canvas>
+
+  <script src="input.js"></script>
+</body>
+</html>

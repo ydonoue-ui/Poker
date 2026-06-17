@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>個人ページ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>個人ページ</h1>
+
+  <p><a href="players.html">▶ プレイヤー管理ページへ</a></p>
+  <p><a href="index.html">▶ 全体ページへ戻る</a></p>
+
+  <label>プレイヤー選択：
+    <select id="playerSelect">
+      <option value="">選択してください</option>
+    </select>
+  </label>
+
+  <label>日付選択：
+    <input type="date" id="dateInput">
+  </label>
+
+  <h2>データ更新</h2>
+
+  <form id="personalForm">
+    <label>リバイ額追加：
+      <input type="number" id="addRebuy">
+    </label>
+
+    <label>最終チップ量：
+      <input type="number" id="finalChips">
+    </label>
+
+    <button type="submit">更新</button>
+    <button type="button" id="deleteRecord" style="margin-left:10px;">この日付のデータ削除</button>
+  </form>
+
+  <h2>個人の折れ線グラフ</h2>
+  <canvas id="personalChart" height="100"></canvas>
+
+  <div id="personalSummary"></div>
+
+  <h2>📅 カレンダー（個人専用）</h2>
+
+  <div style="display:flex; gap:10px; align-items:center;">
+    <button id="prevMonth">← 前の月</button>
+    <span id="currentMonthLabel"></span>
+    <button id="nextMonth">次の月 →</button>
+  </div>
+
+  <div id="calendar"></div>
+
+
+
+  <script src="personal.js"></script>
+</body>
+</html>

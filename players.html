@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>プレイヤー管理</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>プレイヤー管理</h1>
+
+  <h2>プレイヤー追加</h2>
+  <form id="addPlayerForm">
+    <input type="text" id="newPlayerName" placeholder="新しいプレイヤー名" required>
+    <button type="submit">追加</button>
+  </form>
+
+  <h2>プレイヤー一覧</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>名前</th>
+        <th>編集</th>
+        <th>削除</th>
+      </tr>
+    </thead>
+    <tbody id="playerList"></tbody>
+  </table>
+
+  <!-- 編集モーダル -->
+  <div id="editModal" class="modal">
+    <div class="modal-content">
+      <h3>名前を編集</h3>
+      <input type="text" id="editPlayerName">
+      <button id="saveEdit">保存</button>
+      <button id="cancelEdit">キャンセル</button>
+    </div>
+  </div>
+
+  <p><a href="index.html">▶ 全体ページへ戻る</a></p>
+
+  <script src="players.js"></script>
+</body>
+</html>

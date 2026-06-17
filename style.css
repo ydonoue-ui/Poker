@@ -1,0 +1,185 @@
+/* ============================
+   全体（ポップ × ポーカー）
+============================ */
+body {
+  font-family: "Segoe UI", "Hiragino Sans", sans-serif;
+  max-width: 900px;
+  margin: 20px auto;
+  background: #f7f7f7;
+  color: #333;
+}
+
+h1 {
+  font-size: 32px;
+  text-align: center;
+  color: #e63946; /* ポップな赤 */
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #1d3557; /* ポップな青 */
+  margin-top: 24px;
+  border-left: 6px solid #457b9d;
+  padding-left: 10px;
+}
+
+/* リンク */
+a {
+  color: #e63946;
+  font-weight: bold;
+  text-decoration: none;
+}
+a:hover {
+  color: #ff6b6b;
+}
+
+/* ============================
+   フォーム
+============================ */
+form, label {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+input, select, button {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  font-size: 14px;
+  background: white;
+}
+
+input:focus, select:focus {
+  border-color: #457b9d;
+  outline: none;
+}
+
+button {
+  background: #e63946;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #ff4d5a;
+}
+
+/* ============================
+   テーブル（カード風）
+============================ */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  margin-top: 10px;
+}
+
+th {
+  background: #1d3557;
+  color: white;
+  padding: 10px;
+  border-radius: 8px 8px 0 0;
+}
+
+td {
+  background: white;
+  padding: 10px;
+  border-bottom: 3px solid #eee;
+  text-align: right;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+}
+
+td:first-child, th:first-child {
+  text-align: left;
+}
+
+/* 勝ち負けの色分け（ポップ） */
+td:nth-child(5) {
+  font-weight: bold;
+  color: #2a9d8f; /* 勝ち → ポップな緑 */
+}
+td:nth-child(5)[data-negative="true"] {
+  color: #e63946; /* 負け → ポップな赤 */
+}
+
+/* ============================
+   合計欄
+============================ */
+#totals p {
+  font-size: 16px;
+  margin: 4px 0;
+}
+
+#totals span {
+  color: #2a9d8f;
+  font-weight: bold;
+}
+
+/* ============================
+   カレンダー（ポップ）
+============================ */
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-top: 20px;
+}
+
+.calendar-header {
+  background: #457b9d;
+  padding: 8px;
+  text-align: center;
+  font-weight: bold;
+  color: white;
+  border-radius: 6px;
+}
+
+.calendar-cell {
+  border: 2px solid #ddd;
+  padding: 6px;
+  min-height: 80px;
+  font-size: 12px;
+  background: white;
+  border-radius: 10px;
+  transition: 0.2s;
+}
+
+.calendar-cell:hover {
+  background: #f1faee;
+  border-color: #457b9d;
+}
+
+/* ============================
+   モーダル（ポップ）
+============================ */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  width: 300px;
+  margin: 150px auto;
+  border-radius: 12px;
+  text-align: center;
+  border: 3px solid #457b9d;
+}
+
+.modal-content input {
+  width: 90%;
+  margin-bottom: 10px;
+}
